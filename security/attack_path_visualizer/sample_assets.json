@@ -1,0 +1,57 @@
+{
+  "nodes": [
+    {
+      "id": "ec2-public-api",
+      "type": "EC2",
+      "name": "Public API Instance",
+      "attributes": {
+        "public": true,
+        "ssrf": true,
+        "unpatched": true
+      }
+    },
+    {
+      "id": "iam-app-role",
+      "type": "IAMRole",
+      "name": "AppInstanceRole",
+      "attributes": {
+        "s3_read": true
+      }
+    },
+    {
+      "id": "s3-customer-data",
+      "type": "S3",
+      "name": "CustomerDataBucket",
+      "attributes": {
+        "sensitive": true,
+        "public": false
+      }
+    },
+    {
+      "id": "rds-orders",
+      "type": "RDS",
+      "name": "OrdersDatabase",
+      "attributes": {
+        "public": false,
+        "sensitive": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "ec2-public-api",
+      "to": "iam-app-role",
+      "relation": "assumes-role"
+    },
+    {
+      "from": "iam-app-role",
+      "to": "s3-customer-data",
+      "relation": "can-read"
+    },
+    {
+      "from": "ec2-public-api",
+      "to": "rds-orders",
+      "relation": "network-path"
+    }
+  ]
+}

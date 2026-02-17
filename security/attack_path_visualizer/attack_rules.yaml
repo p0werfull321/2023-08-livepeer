@@ -1,0 +1,30 @@
+- id: public_ec2_ssrf_iam
+  name: Public EC2 with SSRF can pivot to attached IAM role
+  from_type: EC2
+  to_type: IAMRole
+  edge_relation: assumes-role
+  from_conditions:
+    public: true
+    ssrf: true
+  step: SSRF pivots to instance IAM role
+
+- id: iam_s3_exfil
+  name: IAM role with read access can exfiltrate S3 data
+  from_type: IAMRole
+  to_type: S3
+  edge_relation: can-read
+  from_conditions:
+    s3_read: true
+  step: Use IAM permissions for S3 data exfiltration
+
+- id: public_ec2_rce_db
+  name: Public EC2 with weak patching can reach internal DB
+  from_type: EC2
+  to_type: RDS
+  edge_relation: network-path
+  from_conditions:
+    public: true
+    unpatched: true
+  to_conditions:
+    public: false
+  step: RCE on EC2 laterally moves to internal database
