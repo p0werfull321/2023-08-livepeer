@@ -1,0 +1,12 @@
+graph LR
+    P1_0["Entry: Public API Instance (EC2)"]
+    P1_1["Public API Instance (EC2) -> [SSRF pivots to instance IAM role] -> AppInstanceRole (IAMRole)"]
+    P1_0 --> P1_1
+    P2_0["Entry: Public API Instance (EC2)"]
+    P2_1["Public API Instance (EC2) -> [SSRF pivots to instance IAM role] -> AppInstanceRole (IAMRole)"]
+    P2_0 --> P2_1
+    P2_2["AppInstanceRole (IAMRole) -> [Use IAM permissions for S3 data exfiltration] -> CustomerDataBucket (S3)"]
+    P2_1 --> P2_2
+    P3_0["Entry: Public API Instance (EC2)"]
+    P3_1["Public API Instance (EC2) -> [RCE on EC2 laterally moves to internal database] -> OrdersDatabase (RDS)"]
+    P3_0 --> P3_1
